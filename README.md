@@ -1,169 +1,115 @@
 # ML / Math Learning Notes
 
-機械学習・深層学習を、数理統計・確率論・統計力学の観点から理解するために作成している学習ノート・ゼミ発表資料・論文紹介資料と、実装・技術検証の成果をまとめたリポジトリです。
+機械学習・深層学習の数理的な理解を目的とした学習ノート、ゼミ発表資料、論文紹介資料、およびデータ分析・技術検証の成果をまとめています。
 
-📄 **Portfolio Site:** https://sophqft.github.io/ml-math-learning-notes/
+[ポートフォリオサイト](https://sophqft.github.io/ml-math-learning-notes/) ｜ [GitHubリポジトリ](https://github.com/sophQFT/ml-math-learning-notes) ｜ [Zenn](https://zenn.dev/soph)
 
-単にモデルを利用するだけでなく、数式・実装・発表資料を通じて、その背後にある考え方を理解することを目的としています。特に、softmax とボルツマン分布の対応、Energy-Based Model、LLM のハルシネーション検出など、深層学習と統計力学・数理統計との接続に関心があります。
+数式・実装・発表資料を通じて、深層学習と数理統計・確率論・統計力学のつながりを学んでいます。VAE・DDPM・DSPyの3資料はPDFのみを掲載しています。
 
-主に以下の内容を整理しています。
+## データ分析・技術検証
 
-* 数理統計学・統計力学の行間補足ノート
-* Dive into Deep Learning 輪読ゼミ用の発表資料
-* 論文紹介資料
-* 生成モデル（VAE・DDPM）の理論と実装例
-* LLM エージェントの評価・最適化に関する技術検証
-* 地理空間データ分析・経路推薦の関連プロジェクト
-* Python / PyTorch による数値実験ノートブック（準備中）
+### 観光経路推薦アルゴリズム
 
-VAE・DDPM・DSPyの3資料はPDFのみを掲載しています。
+観光的魅力と走行快適性を考慮した経路推薦のプロジェクトです。公開された地理空間データの統合・道路ネットワークの構築、所要時間と道路評価に基づく制約付き経路推薦、感度分析による評価対象道路の選定を扱っています。三重県鳥羽市の119組の出発地・目的地について、最短時間・観光優先・走行快適の3種類の経路を比較でき、分析条件・検証結果・手法の限界は詳細解説にまとめています。
 
-## Applied Projects — 実装・分析
+[GitHub・ソースコード](https://github.com/sophQFT/geospatial-route-recommendation) ｜ [詳細解説](https://sophqft.github.io/geospatial-route-recommendation/) ｜ [推薦経路を閲覧](https://sophqft.github.io/geospatial-route-recommendation/route_explorer.html)
 
-### Geospatial Route Recommendation
+### DSPyによるAIエージェントのツール利用最適化
 
-観光的魅力と走行快適性を考慮した経路推薦のプロジェクトです。公開データを用いた道路ネットワークの構築、所要時間と道路評価を考慮した制約付き経路推薦アルゴリズムの設計・実装、感度分析による評価対象道路の選定を扱っています。
+ReActで数値計算・統計分析・単位変換のツールを使うエージェントを構築し、最終回答に加えてツール選択・必要性・引数・タスク達成度を実行履歴から評価しました。Judge LMのスコアとフィードバックを用い、GEPAによる指示文の最適化前後を全22問で比較しています。複数の処理を必要とする問題での改善傾向と評価手法の限界を考察した小規模検証で、未知問題への汎化性能は未確認です。
 
-三重県鳥羽市の119組の出発地・目的地について、最短時間・観光優先・走行快適の3種類の推薦経路を比較できます。分析条件、検証結果、手法の限界は、独立したリポジトリと詳細解説にまとめています。
+[PDFを閲覧（18ページ）](https://sophqft.github.io/ml-math-learning-notes/slides/dspy/dspy.pdf)
 
-* [GitHub Repository](https://github.com/sophQFT/geospatial-route-recommendation)
-* [Technical Report（詳細解説）](https://sophqft.github.io/geospatial-route-recommendation/)
-* [Route Explorer](https://sophqft.github.io/geospatial-route-recommendation/route_explorer.html)
+- [DSPy公式ドキュメント](https://dspy.ai/)
+- [GEPAによる最適化](https://dspy.ai/current/tutorials/gepa_ai_program/)
 
-**Keywords:** Geospatial Data Analysis, Graph Algorithms, Mathematical Optimization, Recommendation, Sensitivity Analysis, Python
+訂正：13ページの数値例「0.9、1.0、0.7、1.0」の単純平均は 0.900 です。PDFの「0.895」は誤記です。
 
----
+## 生成モデル
 
-### DSPy: AI Agent Tool-Use Optimization
+### 変分オートエンコーダ（VAE）
 
-DSPyによるAIエージェントのツール利用最適化をまとめた技術検証資料（18ページ）です。
-ReActを用いて数値計算・統計分析・単位変換の3種類のツールを利用するエージェントを構築し、最終回答に加えてツール選択・必要性・引数・タスク達成度を実行履歴から評価しています。Judge LMのスコアとフィードバックを用い、GEPAによる指示文の最適化前後を比較しました。
+自己符号化器からVAEへの拡張を、潜在変数モデルと確率分布の観点から解説しています。変分推論、ELBOの導出、再パラメータ化、再構成誤差とKLダイバージェンスの関係を整理し、PyTorchによるMNISTの画像生成・再構成と2次元潜在空間の可視化を通じて理論と実装を対応づけています。
 
-全22問の小規模な検証を通じて、複数の処理を必要とする問題における改善傾向と評価手法の限界を考察しています。未知問題への汎化性能は未確認です。
+[PDFを閲覧（25ページ）](https://sophqft.github.io/ml-math-learning-notes/slides/vae/vae_mnist.pdf)
 
-* [View PDF](slides/dspy/dspy.pdf)
-* 関連資料：[DSPy公式ドキュメント](https://dspy.ai/)、[GEPAによる最適化](https://dspy.ai/current/tutorials/gepa_ai_program/)
+- [Kingma & Welling, Auto-Encoding Variational Bayes (2013)](https://arxiv.org/abs/1312.6114)
 
-資料補足：13ページの数値例「0.9、1.0、0.7、1.0」の単純平均は **0.900** です（PDFの「0.895」は誤記）。
+### 拡散モデル（DDPM）の理論
 
-**Keywords:** DSPy, ReAct, GEPA, LLM Agents, Prompt Optimization, LLM-as-a-Judge
+マルコフ過程とガウス分布の再生性に基づく順過程の導出から、条件付き事後分布、ELBOの分解、逆過程の学習までを整理しています。ガウス分布間のKLダイバージェンスからノイズ予測の損失関数を導き、簡略化した学習目的関数との違いやスコアマッチングとの関係も解説しています。
 
-## Generative Models — 生成モデル
+[PDFを閲覧（42ページ）](https://sophqft.github.io/ml-math-learning-notes/slides/ddpm/ddpm_seminar.pdf)
 
-### Variational Autoencoder (VAE)
+- [Ho, Jain & Abbeel, Denoising Diffusion Probabilistic Models (2020)](https://arxiv.org/abs/2006.11239)
+- [5ページのスコア場の図の出典：Song & Ermon, Generative Modeling by Estimating Gradients of the Data Distribution (2019), Figure 2](https://arxiv.org/abs/1907.05600)
 
-変分オートエンコーダの理論とMNISTによる実装例を整理した発表資料（25ページ）です。
-自己符号化器からVAEへの拡張を、潜在変数と確率分布の観点から説明し、変分推論、再パラメータ化、ELBOの導出、再構成誤差とKLダイバージェンスの関係を扱っています。
+## 論文紹介
 
-PyTorchによるMNISTの再構成・画像生成の例と、2次元潜在空間の可視化を通じて、数理モデルと実装の対応を説明しています。
+### LLMのハルシネーション検出：Spilled Energy
 
-* [View PDF](slides/vae/vae_mnist.pdf)
-* 関連論文：Kingma & Welling, [Auto-Encoding Variational Bayes](https://arxiv.org/abs/1312.6114) (2013)
+追加学習なしでLLMの誤答を検出する論文（Minut, Dewidar & Masi）の紹介資料です。1ステップ予測をlogit energyとmarginal energyで書き直してエネルギーベースモデルとして解釈し、本来一致すべき2量のズレを検出スコアとする導出を5ステップで整理しています。既存手法（logit confidence・probe classifier）との比較、回答トークンの特定やプーリングを含む実用手順、合成算術タスク・実世界9ベンチマークでの実験、手法の限界と実装チェックリストも扱います。
 
-**Keywords:** VAE, Variational Inference, ELBO, KL Divergence, Reparameterization Trick, PyTorch, MNIST
+[PDFを閲覧（27ページ）](https://sophqft.github.io/ml-math-learning-notes/slides/paper-reading/spilled-energy-llm/spilled-energy-llm.pdf) ｜ [LaTeXソース](https://github.com/sophQFT/ml-math-learning-notes/tree/main/slides/paper-reading/spilled-energy-llm)
 
----
+- [原論文（arXiv）](https://arxiv.org/abs/2602.18671)
 
-### Denoising Diffusion Probabilistic Models (DDPM)
+## 深層学習
 
-拡散モデルの理論的背景と学習目的関数の導出を整理した発表資料（42ページ）です。
-マルコフ過程とガウス分布の再生性に基づく順過程の導出から、条件付き事後分布の計算、ELBOの分解、逆過程の学習までを段階的に説明しています。
+### ソフトマックス回帰とボルツマン分布
 
-特に、ガウス分布間のKLダイバージェンスからノイズ予測の損失関数を導く過程、簡略化した学習目的関数との違い、ノイズ予測とスコアマッチングの関係を扱っています。
+Dive into Deep Learning 4.1〜4.3節の輪読ゼミ資料です。線形モデルからのソフトマックス関数の導出、ボルツマン分布・分配関数との対応、最尤推定による交差エントロピー損失、情報量・情報エントロピーによる解釈を扱っています。PyTorchによるFashion-MNISTの読み込み・ミニバッチ・可視化と、Classifier基底クラス・精度計算の実装も整理しています。
 
-* [View PDF](slides/ddpm/ddpm_seminar.pdf)
-* 関連論文：Ho, Jain & Abbeel, [Denoising Diffusion Probabilistic Models](https://arxiv.org/abs/2006.11239) (2020)
-* 5ページのスコア場の図の出典：Song & Ermon, [Generative Modeling by Estimating Gradients of the Data Distribution](https://arxiv.org/abs/1907.05600) (2019), Figure 2
+[PDFを閲覧（48ページ）](https://sophqft.github.io/ml-math-learning-notes/slides/d2l-softmax-regression/softmax-regression-d2l.pdf) ｜ [LaTeXソース](https://github.com/sophQFT/ml-math-learning-notes/tree/main/slides/d2l-softmax-regression)
 
-**Keywords:** DDPM, Diffusion Models, Markov Process, ELBO, Gaussian Distribution, Score Matching
+### CNN：全結合層から畳み込み層へ
 
-## Selected Works
+Dive into Deep Learning 7.1〜7.3節の輪読ゼミ資料です。平行移動不変性と局所性という帰納バイアスを全結合層に課し、重み共有をもつ畳み込み層が導かれる過程とチャネルの扱いを整理しています。相互相関演算（corr2d）・畳み込み層のPyTorch実装、エッジ検出、カーネルの学習、パディングとストライドも扱っています。
 
-各資料の PDF は、上記 Portfolio Site（GitHub Pages）からも閲覧できます。
+[PDFを閲覧（26ページ）](https://sophqft.github.io/ml-math-learning-notes/slides/d2l-cnn/d2l-cnn.pdf) ｜ [LaTeXソース](https://github.com/sophQFT/ml-math-learning-notes/tree/main/slides/d2l-cnn)
 
-### Paper Reading: Spilled Energy in Large Language Models
+## 数学・物理学
 
-追加学習なしで LLM の誤答（ハルシネーション）を検出する論文（Minut, Dewidar & Masi, ICLR 2026）の紹介資料です。
-LLM の 1 ステップ予測を logit energy と marginal energy で書き直して Energy-Based Model として解釈し、本来一致すべき 2 量のズレ（spilled energy）を検出スコアとするまでの導出を 5 ステップで整理しています。
+### 数理統計学ノート
 
-logit confidence や probe classifier など既存手法との違い、exact answer token の重要性や pooling を含む実用パイプライン、合成算術タスク・実世界 9 ベンチマークでの実験、手法の限界と実装チェックリストまで扱います。
+久保川『現代数理統計学の基礎』の行間を補足したノートです。標本分布と不偏推定量、ヘルマート行列による標本平均と標本分散の独立性・t分布の導出、確率変数列の収束、中心極限定理などを、省略されがちな計算を補いながら整理しています。
 
-* [Slide folder](slides/paper-reading/spilled-energy-llm/)
-* [View PDF](https://sophqft.github.io/ml-math-learning-notes/slides/paper-reading/spilled-energy-llm/spilled-energy-llm.pdf)
+[PDFを閲覧](https://sophqft.github.io/ml-math-learning-notes/notes/statistics/kubokawa-math-statistics/pdf/kubokawa-math-statistics-notes.pdf) ｜ [LaTeXソース](https://github.com/sophQFT/ml-math-learning-notes/tree/main/notes/statistics/kubokawa-math-statistics)
 
-**Keywords:** LLM, Hallucination Detection, Energy-Based Model, Softmax, Logit, Uncertainty Estimation
+<details>
+<summary>扱う内容</summary>
 
----
+- §1 統計量・標本分布と推定量：統計量と標本分布、推定量と不偏性、標本平均・標本分散・不偏分散。
+- §2 標本平均・標本分散の独立性とt分布：ヘルマート行列を用いた独立性の証明とt分布の導出。
+- §3 確率変数列の収束と漸近理論：確率収束と大数の弱法則、分布収束と中心極限定理、スラツキーの定理などの収束の諸結果、順序統計量。
 
-### Thermodynamics and Statistical Mechanics Notes
+</details>
 
-熱力学・統計力学を初めて学ぶ読者でも、磁性体の相転移を理解できるように作成した行間補足ノート（40ページ）です。教科書が省略しがちな導出を、できるだけ省かずに埋めることを主眼としています。
+### 熱力学・統計力学ノート
 
-* **第1章 熱力学関数** — 断熱的到達可能性によるエントロピーの公理的導入（加法性・示量性・凹性）、基本関係式、ルジャンドル変換の詳説、ヘルムホルツ／ギッブスの自由エネルギー、磁化と磁場を共役変数とする磁性体の熱力学
-* **第2章 カノニカル分布** — 分配関数の計算（鞍点法に対応する近似を含む）
-* **第3章 相互作用がない電子系の磁性** — ディラック方程式の非相対論的近似からのパウリ項（ゼーマン相互作用）の導出、スピンと磁気モーメントの符号の注意、常磁性の統計力学的扱い
-* **第4章 強磁性 Ising モデル** — 平均場近似、自己無撞着方程式、相転移と自発的対称性の破れ
+初学者でも磁性体の相転移まで理解できるよう、教科書の導出を補足したノートです。エントロピーの公理的導入、ルジャンドル変換と自由エネルギー、カノニカル分布から、磁性体・強磁性イジング模型の平均場近似、相転移と自発的対称性の破れまでを整理しています。分配関数・自由エネルギー・平均場近似を、深層学習やエネルギーベースモデルを理解する基礎として位置づけています。
 
-* [Notes folder](notes/statistical-mechanics/thermo-stat-mech/)
-* [View PDF](https://sophqft.github.io/ml-math-learning-notes/notes/statistical-mechanics/thermo-stat-mech/thermo-stat-mech-notes.pdf)
+[PDFを閲覧（40ページ）](https://sophqft.github.io/ml-math-learning-notes/notes/statistical-mechanics/thermo-stat-mech/thermo-stat-mech-notes.pdf) ｜ [資料フォルダ](https://github.com/sophQFT/ml-math-learning-notes/tree/main/notes/statistical-mechanics/thermo-stat-mech)
 
-**Keywords:** Thermodynamics, Statistical Mechanics, Entropy, Legendre Transform, Canonical Distribution, Ising Model, Mean-Field Approximation, Phase Transition, Spontaneous Symmetry Breaking
+<details>
+<summary>扱う内容</summary>
 
----
+- 第1章 熱力学関数：断熱的到達可能性によるエントロピーの公理的導入（加法性・示量性・凹性）、基本関係式、ルジャンドル変換、ヘルムホルツ／ギッブス自由エネルギー、磁化と磁場を共役変数とする磁性体の熱力学。
+- 第2章 カノニカル分布：分配関数の計算（鞍点法に対応する近似を含む）。
+- 第3章 相互作用がない電子系の磁性：ディラック方程式の非相対論的近似からのパウリ項（ゼーマン相互作用）の導出、スピンと磁気モーメントの符号、常磁性の統計力学的扱い。
+- 第4章 強磁性イジング模型：平均場近似、自己無撞着方程式、相転移と自発的対称性の破れ。
 
-### Softmax Regression and Boltzmann Distribution
+</details>
 
-Dive into Deep Learning 4.1〜4.3 節の輪読ゼミ発表資料（48ページ）です。
-線形モデルからソフトマックス関数を導き、ボルツマン分布・分配関数との対応、最尤推定からの交差エントロピー損失の導出、情報量・情報エントロピーによる解釈までを整理しています。
+## 技術記事
 
-後半では、PyTorch による Fashion-MNIST の読み込み・ミニバッチ・可視化と、Classifier 基底クラス・精度（accuracy）計算の実装を扱っています。
+### ヘルマート行列で示す標本平均と不偏分散の独立性とt分布
 
-* [Slide folder](slides/d2l-softmax-regression/)
-* [View PDF](https://sophqft.github.io/ml-math-learning-notes/slides/d2l-softmax-regression/softmax-regression-d2l.pdf)
+正規母集団における標本平均と不偏分散の独立性を、ヘルマート行列による直交変換で証明し、t分布の導入まで整理した記事です。数理統計学ノートの§2に対応しています。
 
-**Keywords:** Softmax Regression, Cross Entropy, Boltzmann Distribution, Partition Function, PyTorch, Fashion-MNIST
+[Zenn記事を閲覧](https://zenn.dev/soph/articles/53c0c74bf90e06) ｜ [関連ノート（PDF）](https://sophqft.github.io/ml-math-learning-notes/notes/statistics/kubokawa-math-statistics/pdf/02-normal-sample-distribution-and-independence.pdf)
 
----
-
-### CNN: From Fully Connected Layers to Convolution
-
-Dive into Deep Learning 7.1〜7.3 節の輪読ゼミ発表資料（26ページ）です。
-全結合層に平行移動不変性と局所性という帰納バイアスの制約を課すと畳み込み層が導かれることを式変形で示し、チャネルの扱いまで整理しています。
-
-後半では、相互相関演算と `corr2d`・畳み込み層の PyTorch 実装、エッジ検出の例、カーネルの学習、パディングとストライドを扱っています。
-
-* [Slide folder](slides/d2l-cnn/)
-* [View PDF](https://sophqft.github.io/ml-math-learning-notes/slides/d2l-cnn/d2l-cnn.pdf)
-
-**Keywords:** CNN, Convolution, Inductive Bias, Translation Invariance, Locality, Weight Sharing, PyTorch
-
----
-
-### Mathematical Statistics Notes
-
-久保川『現代数理統計学の基礎』を学習する中で作成した行間補足ノート（14ページ＋章別PDF）です。
-
-* **§1 統計量・標本分布と推定量** — 統計量と標本分布、推定量と不偏性、標本平均・標本分散・不偏分散
-* **§2 標本平均・標本分散の独立性と t 分布** — ヘルマート行列を用いた独立性の証明と t 分布の導出
-* **§3 確率変数列の収束と漸近理論** — 確率収束と大数の弱法則、分布収束と中心極限定理、スラツキーの定理などの収束の諸結果、順序統計量
-
-* [Notes folder](notes/statistics/kubokawa-math-statistics/)
-* [View PDF](https://sophqft.github.io/ml-math-learning-notes/notes/statistics/kubokawa-math-statistics/pdf/kubokawa-math-statistics-notes.pdf)
-
-**Keywords:** Mathematical Statistics, Sampling Distribution, Unbiased Estimator, Helmert Matrix, Central Limit Theorem, Slutsky's Theorem, Order Statistics
-
----
-
-### Article: ヘルマート行列で示す標本平均と不偏分散の独立性と t 分布
-
-ヘルマート行列を用いて、正規母集団における標本平均と不偏分散の独立性、および t 分布の導入を整理した Zenn 記事です。上記の数理統計ノート §2 と対応しています。
-
-* [Zenn Article](https://zenn.dev/soph/articles/53c0c74bf90e06)
-* [PDF Notes](https://sophqft.github.io/ml-math-learning-notes/notes/statistics/kubokawa-math-statistics/pdf/02-normal-sample-distribution-and-independence.pdf)
-
-**Keywords:** Helmert Matrix, t Distribution, Normal Distribution, Independence
-
-## Repository Structure
+## リポジトリ構成
 
 ```text
 .
@@ -187,17 +133,6 @@ Dive into Deep Learning 7.1〜7.3 節の輪読ゼミ発表資料（26ページ�
 └── articles/                           # 記事原稿（準備中）
 ```
 
-## Technical Skills Demonstrated
+## この資料について
 
-* 数式を用いた機械学習・深層学習の理解（数理統計・確率論・統計力学との接続）
-* 論文の数式展開を追い、発表資料として整理する力
-* LaTeX / Beamer による数式資料の作成
-* PyTorch を用いた基礎的な実装（スライド内のコード。数値実験ノートブックは順次追加予定）
-* 生成モデルの学習目的関数の導出と、数理モデル・実装の対応の説明
-* LLM エージェントの実行履歴に基づく評価指標の設計と指示文の最適化
-* 地理空間データ分析・制約付き経路推薦・感度分析（関連リポジトリ）
-* GitHub / Zenn を用いた学習内容の継続的な発信
-
-## Disclaimer
-
-このリポジトリは学習・発表資料および技術検証の成果を整理したものです。内容には誤りを含む可能性があります。関連文献・出典は各資料内または本READMEを参照してください。
+このリポジトリは学習・発表資料および技術検証の成果を整理したものです。内容には誤りを含む可能性があります。関連文献・出典は各資料内または本ページを参照してください。
