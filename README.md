@@ -1,6 +1,6 @@
 # ML / Math Learning Notes
 
-機械学習・深層学習を、数理統計・確率論・統計力学の観点から理解するために作成している学習ノート・ゼミ発表資料・論文紹介資料をまとめたリポジトリです。
+機械学習・深層学習を、数理統計・確率論・統計力学の観点から理解するために作成している学習ノート・ゼミ発表資料・論文紹介資料と、実装・技術検証の成果をまとめたリポジトリです。
 
 📄 **Portfolio Site:** https://sophqft.github.io/ml-math-learning-notes/
 
@@ -11,7 +11,71 @@
 * 数理統計学・統計力学の行間補足ノート
 * Dive into Deep Learning 輪読ゼミ用の発表資料
 * 論文紹介資料
+* 生成モデル（VAE・DDPM）の理論と実装例
+* LLM エージェントの評価・最適化に関する技術検証
+* 地理空間データ分析・経路推薦の関連プロジェクト
 * Python / PyTorch による数値実験ノートブック（準備中）
+
+VAE・DDPM・DSPyの3資料はPDFのみを掲載しています。
+
+## Applied Projects — 実装・分析
+
+### Geospatial Route Recommendation
+
+観光的魅力と走行快適性を考慮した経路推薦のプロジェクトです。公開データを用いた道路ネットワークの構築、所要時間と道路評価を考慮した制約付き経路推薦アルゴリズムの設計・実装、感度分析による評価対象道路の選定を扱っています。
+
+三重県鳥羽市の119組の出発地・目的地について、最短時間・観光優先・走行快適の3種類の推薦経路を比較できます。分析条件、検証結果、手法の限界は、独立したリポジトリと詳細解説にまとめています。
+
+* [GitHub Repository](https://github.com/sophQFT/geospatial-route-recommendation)
+* [Technical Report（詳細解説）](https://sophqft.github.io/geospatial-route-recommendation/)
+* [Route Explorer](https://sophqft.github.io/geospatial-route-recommendation/route_explorer.html)
+
+**Keywords:** Geospatial Data Analysis, Graph Algorithms, Mathematical Optimization, Recommendation, Sensitivity Analysis, Python
+
+---
+
+### DSPy: AI Agent Tool-Use Optimization
+
+DSPyによるAIエージェントのツール利用最適化をまとめた技術検証資料（18ページ）です。
+ReActを用いて数値計算・統計分析・単位変換の3種類のツールを利用するエージェントを構築し、最終回答に加えてツール選択・必要性・引数・タスク達成度を実行履歴から評価しています。Judge LMのスコアとフィードバックを用い、GEPAによる指示文の最適化前後を比較しました。
+
+全22問の小規模な検証を通じて、複数の処理を必要とする問題における改善傾向と評価手法の限界を考察しています。未知問題への汎化性能は未確認です。
+
+* [View PDF](slides/dspy/dspy.pdf)
+* 関連資料：[DSPy公式ドキュメント](https://dspy.ai/)、[GEPAによる最適化](https://dspy.ai/current/tutorials/gepa_ai_program/)
+
+資料補足：13ページの数値例「0.9、1.0、0.7、1.0」の単純平均は **0.900** です（PDFの「0.895」は誤記）。
+
+**Keywords:** DSPy, ReAct, GEPA, LLM Agents, Prompt Optimization, LLM-as-a-Judge
+
+## Generative Models — 生成モデル
+
+### Variational Autoencoder (VAE)
+
+変分オートエンコーダの理論とMNISTによる実装例を整理した発表資料（25ページ）です。
+自己符号化器からVAEへの拡張を、潜在変数と確率分布の観点から説明し、変分推論、再パラメータ化、ELBOの導出、再構成誤差とKLダイバージェンスの関係を扱っています。
+
+PyTorchによるMNISTの再構成・画像生成の例と、2次元潜在空間の可視化を通じて、数理モデルと実装の対応を説明しています。
+
+* [View PDF](slides/vae/vae_mnist.pdf)
+* 関連論文：Kingma & Welling, [Auto-Encoding Variational Bayes](https://arxiv.org/abs/1312.6114) (2013)
+
+**Keywords:** VAE, Variational Inference, ELBO, KL Divergence, Reparameterization Trick, PyTorch, MNIST
+
+---
+
+### Denoising Diffusion Probabilistic Models (DDPM)
+
+拡散モデルの理論的背景と学習目的関数の導出を整理した発表資料（42ページ）です。
+マルコフ過程とガウス分布の再生性に基づく順過程の導出から、条件付き事後分布の計算、ELBOの分解、逆過程の学習までを段階的に説明しています。
+
+特に、ガウス分布間のKLダイバージェンスからノイズ予測の損失関数を導く過程、簡略化した学習目的関数との違い、ノイズ予測とスコアマッチングの関係を扱っています。
+
+* [View PDF](slides/ddpm/ddpm_seminar.pdf)
+* 関連論文：Ho, Jain & Abbeel, [Denoising Diffusion Probabilistic Models](https://arxiv.org/abs/2006.11239) (2020)
+* 5ページのスコア場の図の出典：Song & Ermon, [Generative Modeling by Estimating Gradients of the Data Distribution](https://arxiv.org/abs/1907.05600) (2019), Figure 2
+
+**Keywords:** DDPM, Diffusion Models, Markov Process, ELBO, Gaussian Distribution, Score Matching
 
 ## Selected Works
 
@@ -112,6 +176,9 @@ Dive into Deep Learning 7.1〜7.3 節の輪読ゼミ発表資料（26ページ�
 ├── slides/
 │   ├── d2l-softmax-regression/         # D2L輪読: ソフトマックス回帰
 │   ├── d2l-cnn/                        # D2L輪読: CNN
+│   ├── vae/                            # VAEの理論とMNIST（PDFのみ）
+│   ├── ddpm/                           # 拡散モデルの理論（PDFのみ）
+│   ├── dspy/                           # LLMエージェントの評価・最適化（PDFのみ）
 │   └── paper-reading/
 │       └── spilled-energy-llm/         # 論文紹介: Spilled Energy in LLMs
 ├── notebooks/                          # 数値実験ノートブック（準備中）
@@ -126,8 +193,11 @@ Dive into Deep Learning 7.1〜7.3 節の輪読ゼミ発表資料（26ページ�
 * 論文の数式展開を追い、発表資料として整理する力
 * LaTeX / Beamer による数式資料の作成
 * PyTorch を用いた基礎的な実装（スライド内のコード。数値実験ノートブックは順次追加予定）
+* 生成モデルの学習目的関数の導出と、数理モデル・実装の対応の説明
+* LLM エージェントの実行履歴に基づく評価指標の設計と指示文の最適化
+* 地理空間データ分析・制約付き経路推薦・感度分析（関連リポジトリ）
 * GitHub / Zenn を用いた学習内容の継続的な発信
 
 ## Disclaimer
 
-このリポジトリは個人の学習・発表資料を整理したものです。内容には誤りを含む可能性があります。教科書・講義資料・論文等を参考にした場合は、各資料内で出典を明記しています。
+このリポジトリは学習・発表資料および技術検証の成果を整理したものです。内容には誤りを含む可能性があります。関連文献・出典は各資料内または本READMEを参照してください。
