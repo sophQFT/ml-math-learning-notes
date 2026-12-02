@@ -4,7 +4,7 @@
 
 [ポートフォリオサイト](https://sophqft.github.io/ml-math-learning-notes/) ｜ [GitHubリポジトリ](https://github.com/sophQFT/ml-math-learning-notes) ｜ [Zenn](https://zenn.dev/soph)
 
-数式・実装・発表資料を通じて、深層学習と数理統計・確率論・統計力学のつながりを学んでいます。VAE・DDPM・DSPyの3資料はPDFのみを掲載しています。
+数式・実装・発表資料を通じて、深層学習と数理統計・確率論・統計力学のつながりを学んでいます。VAE・DDPM・DSPy・最適化アルゴリズムの資料はPDFのみを掲載しています。
 
 ## データ分析・技術検証
 
@@ -68,6 +68,16 @@ Dive into Deep Learning 7.1〜7.3節の輪読ゼミ資料です。平行移動�
 
 [PDFを閲覧（26ページ）](https://sophqft.github.io/ml-math-learning-notes/slides/d2l-cnn/d2l-cnn.pdf) ｜ [LaTeXソース](https://github.com/sophQFT/ml-math-learning-notes/tree/main/slides/d2l-cnn)
 
+### 深層学習の最適化アルゴリズム：モメンタム・AdaGrad・RMSProp
+
+2026年7月22日・輪読ゼミ発表資料・PDF 32ページ（表紙・節扉込み）
+
+ミニバッチSGDを出発点として、モメンタム・AdaGrad・RMSPropの更新式と数理的背景を整理した資料です。悪条件の2次凸関数を固有方向に分解したモメンタムの解析、AdaGradの成分別学習率、RMSPropの勾配二乗の指数移動平均を解説しています。同じ目的関数上で勾配降下法と3手法の更新軌道を可視化し、その挙動も比較しています。
+
+[PDFを閲覧（32ページ）](https://sophqft.github.io/ml-math-learning-notes/slides/d2l-optimization/optimize_algorithm.pdf)
+
+訂正：PDF 19ページ（スライド16/27）の「勾配分散」は「勾配二乗の累積和」です。26ページ（22/27）のEMAでは、初期値 `s₀ = 0` のもと、有限時刻 `t` の勾配二乗にかかる重みの総和は `1 − γᵗ`（`0 < γ < 1`）で、1になるのは `t → ∞` の極限です。
+
 ## 数学・物理学
 
 ### 数理統計学ノート
@@ -122,6 +132,7 @@ Dive into Deep Learning 7.1〜7.3節の輪読ゼミ資料です。平行移動�
 ├── slides/
 │   ├── d2l-softmax-regression/         # D2L輪読: ソフトマックス回帰
 │   ├── d2l-cnn/                        # D2L輪読: CNN
+│   ├── d2l-optimization/               # 最適化アルゴリズム（PDFのみ）
 │   ├── vae/                            # VAEの理論とMNIST（PDFのみ）
 │   ├── ddpm/                           # 拡散モデルの理論（PDFのみ）
 │   ├── dspy/                           # LLMエージェントの評価・最適化（PDFのみ）

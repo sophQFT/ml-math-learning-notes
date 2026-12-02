@@ -288,7 +288,7 @@ footer{border-top:1px solid var(--rule-soft);background:var(--panel);padding:30p
 </section>
 
 <section id="slides">
-  <div class="sec-head"><h2><span class="ja">深層学習</span><span class="en">Deep Learning</span><span class="count">2</span></h2></div>
+  <div class="sec-head"><h2><span class="ja">深層学習</span><span class="en">Deep Learning</span><span class="count">3</span></h2></div>
 
   <article class="entry" id="softmax">
     <div class="emeta"><span class="ja">D2L輪読ゼミ · 48ページ · 2026.05</span><span class="en">D2L reading group · 48 pages · 2026.05</span></div>
@@ -310,6 +310,18 @@ footer{border-top:1px solid var(--rule-soft);background:var(--panel);padding:30p
       <a href="https://sophqft.github.io/ml-math-learning-notes/slides/d2l-cnn/d2l-cnn.pdf"><span class="ja">PDFを閲覧（26ページ）</span><span class="en">View PDF (26 pages)</span></a>
       <a href="https://github.com/sophQFT/ml-math-learning-notes/tree/main/slides/d2l-cnn"><span class="ja">LaTeXソース</span><span class="en">LaTeX source</span></a>
     </div>
+  </article>
+
+  <article class="entry" id="optimization">
+    <div class="emeta"><span class="ja">輪読ゼミ発表資料 · 32ページ（表紙・節扉込み） · 2026.07.22 · PDFのみ</span><span class="en">Reading-group presentation · 32 pages including title and section-divider pages · 2026.07.22 · PDF only</span></div>
+    <h3><a href="https://sophqft.github.io/ml-math-learning-notes/slides/d2l-optimization/optimize_algorithm.pdf"><span class="ja">深層学習の最適化アルゴリズム：モメンタム・AdaGrad・RMSProp</span><span class="en">Optimization Algorithms for Deep Learning: Momentum, AdaGrad, and RMSProp</span></a></h3>
+    <p class="ja">ミニバッチSGDを出発点として、モメンタム・AdaGrad・RMSPropの更新式と数理的背景を整理した資料です。悪条件の2次凸関数を固有方向に分解したモメンタムの解析、AdaGradの成分別学習率、RMSPropの勾配二乗の指数移動平均を解説しています。同じ目的関数上で勾配降下法と3手法の更新軌道を可視化し、その挙動も比較しています。</p>
+    <p class="en">Starting from minibatch SGD, these slides explain the update rules and mathematical foundations of momentum, AdaGrad, and RMSProp. Topics include analyzing momentum along the eigendirections of ill-conditioned convex quadratic functions, AdaGrad's per-coordinate learning rates, and RMSProp's exponential moving average of squared gradients. Trajectory visualizations compare gradient descent and the three methods on the same objective function.</p>
+    <div class="elinks">
+      <a href="https://sophqft.github.io/ml-math-learning-notes/slides/d2l-optimization/optimize_algorithm.pdf"><span class="ja">PDFを閲覧（32ページ）</span><span class="en">View PDF (32 pages)</span></a>
+    </div>
+    <p class="correction ja">訂正：PDF 19ページ（スライド16/27）の「勾配分散」は「勾配二乗の累積和」です。26ページ（22/27）のEMAでは、初期値 <code>s₀ = 0</code> のもと、有限時刻 <code>t</code> の勾配二乗にかかる重みの総和は <code>1 − γᵗ</code>（<code>0 &lt; γ &lt; 1</code>）で、1になるのは <code>t → ∞</code> の極限です。</p>
+    <p class="correction en">Correction: on PDF page 19 (slide 16/27), "gradient variance" should read "cumulative sum of squared gradients." For the EMA on page 26 (22/27), with <code>s₀ = 0</code>, the weights on squared gradients sum to <code>1 − γᵗ</code> at finite time <code>t</code> (<code>0 &lt; γ &lt; 1</code>); the sum equals 1 only in the limit <code>t → ∞</code>.</p>
   </article>
 </section>
 
@@ -413,16 +425,17 @@ footer{border-top:1px solid var(--rule-soft);background:var(--panel);padding:30p
         <li><a href="#projects"><span class="ja">データ分析・技術検証</span><span class="en">Data Analysis &amp; Technical Studies</span></a><span class="n">2</span></li>
         <li><a href="#generative-models"><span class="ja">生成モデル</span><span class="en">Generative Models</span></a><span class="n">2</span></li>
         <li><a href="#paper-reading"><span class="ja">論文紹介</span><span class="en">Paper Reading</span></a><span class="n">1</span></li>
-        <li><a href="#slides"><span class="ja">深層学習</span><span class="en">Deep Learning</span></a><span class="n">2</span></li>
+        <li><a href="#slides"><span class="ja">深層学習</span><span class="en">Deep Learning</span></a><span class="n">3</span></li>
         <li><a href="#notes"><span class="ja">数学・物理学</span><span class="en">Mathematics &amp; Physics</span></a><span class="n">2</span></li>
         <li><a href="#articles"><span class="ja">技術記事</span><span class="en">Technical Articles</span></a><span class="n">1</span></li>
       </ul>
-      <p class="catalog-total"><span class="ja">掲載成果：10件</span><span class="en">10 published works</span></p>
+      <p class="catalog-total"><span class="ja">掲載成果：11件</span><span class="en">11 published works</span></p>
     </div>
 
     <div class="side-box">
       <h4><span class="ja">最近の更新</span><span class="en">Recent Updates</span></h4>
       <ul class="updates" id="log">
+        <li><span class="d">2026.12.03</span><a href="#optimization"><span class="ja">最適化アルゴリズムの発表資料を掲載</span><span class="en">Added optimization algorithm slides</span></a></li>
         <li><span class="d">2026.12.01</span><a href="#projects"><span class="ja">経路推薦・DSPyを掲載</span><span class="en">Added route recommendation and DSPy</span></a></li>
         <li><span class="d">2026.12.01</span><a href="#generative-models"><span class="ja">VAE・DDPMを掲載</span><span class="en">Added VAE and DDPM</span></a></li>
         <li><span class="d">2026.12.01</span><a href="#paper-reading"><span class="ja">6分類に整理・PDFリンクを統一</span><span class="en">Reorganized into six categories; unified PDF links</span></a></li>
